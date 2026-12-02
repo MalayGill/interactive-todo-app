@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive To-Do List | Malay Gill</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <main class="app-container">
+    <header class="app-header">
+      <h1>Task Manager</h1>
+      <p class="subtitle">Stay organized. Tasks save automatically in your browser.</p>
+    </header>
+
+    <!-- Task Input Form (supports both Add button click and Enter key) -->
+    <form id="task-form" class="task-form" autocomplete="off">
+      <label for="task-input" class="visually-hidden">New task</label>
+      <input
+        type="text"
+        id="task-input"
+        placeholder="What needs to be done?"
+        required
+      >
+      <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+
+    <!-- Filter Controls -->
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="active">Active</button>
+        <button type="button" class="filter-btn" data-filter="done">Done</button>
+      </div>
+      <button type="button" id="clear-completed" class="btn-link">Clear completed</button>
+    </div>
+
+    <!-- Dynamic Task List -->
+    <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+    <!-- Empty State Message -->
+    <p id="empty-state" class="empty-state">No tasks to show here.</p>
+
+    <!-- Remaining Counter Footer -->
+    <footer class="app-footer">
+      <p id="task-counter">0 tasks left</p>
+    </footer>
+  </main>
+
+</body>
+</html>
